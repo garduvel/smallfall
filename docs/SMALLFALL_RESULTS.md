@@ -89,6 +89,12 @@ limp 1,242 N). Hull growth covers less ground than hull area in 5/6 seeds.
 The MLP beats logistic regression and chance in 6/6 seeds on both robots
 (paired bootstrap).
 
+The live hand-off check (weights unchanged, no switch-back, exact switching,
+recall ≥ 0.95) passed in 6/6 seeds on both robots. The paired live comparison
+of hand-off vs walker was not evaluable in any seed: MuJoCo Warp is not
+deterministic, so only 21-36% of trials paired (95% required). The
+flag-moment replay above is the controlled comparison instead.
+
 ## Verdicts
 
 The pass rule, fixed in `DEVIATIONS.md` before the data existed, was applied

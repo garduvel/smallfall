@@ -5379,3 +5379,14 @@ heldout_round7,limp_baseline,round8,videos}` and
 `outputs/g1/round3/stats_policies_bank8`; loose cartpole files ->
 `outputs/cartpole/`; `archive/<file>` -> `archive/<project>/<file>`
 (superseded/stale files -> `archive/superseded/`).
+
+## 2026-12-05 -- Correction: Gate 7 was not evaluable in e2e1 (both robots)
+
+The 2026-11-21 G1 e2e1 entry says "Gates 6 and 7 flags pass". That was wrong:
+it checked that the `GATE6_PASS` / `GATE7_PASS` keys exist, not their values.
+Read from every `*_handoff_eval_seed{0..5}.json`: `GATE6_PASS` is true in
+6/6 runs on both robots (live recall 1.00 everywhere), but `GATE7_PASS` is
+null (not evaluable) in every run, because only 21-32% (Go1) and 30-36% (G1)
+of event trials paired, against the 95% required (MuJoCo Warp is not
+deterministic), as in every earlier Go1 and G1 run. The flag-moment replay
+remains the controlled comparison. `docs/SMALLFALL_RESULTS.md` now states this.
